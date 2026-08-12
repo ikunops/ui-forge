@@ -1,0 +1,45 @@
+/* GlassForge · 设计令牌（玻璃拟态主题）
+   多主题架构：后续赛博风 / 扁平化 / 卡通 / 极简 只需覆盖这套变量，
+   即可让工具自身换肤，而无需改动任何组件生成逻辑。 */
+:root {
+  /* 背景与光斑渐变 */
+  --bg-grad: linear-gradient(135deg, #eef2ff 0%, #f3e8ff 46%, #e0f7fa 100%);
+
+  /* 文本 */
+  --text: #1e293b;
+  --text-dim: #64748b;
+
+  /* 主题强调色 */
+  --accent: #6366f1;
+  --accent-2: #a855f7;
+  --accent-soft: rgba(99, 102, 241, 0.14);
+
+  /* 玻璃拟态表面（工具自身 chrome 使用） */
+  --glass-bg: rgba(255, 255, 255, 0.55);
+  --glass-bg-2: rgba(255, 255, 255, 0.42);
+  --glass-border: rgba(255, 255, 255, 0.75);
+  --glass-shadow: 0 8px 32px rgba(30, 41, 59, 0.12);
+  --glass-shadow-lg: 0 16px 48px rgba(30, 41, 59, 0.18);
+
+  /* 圆角 */
+  --radius: 20px;
+  --radius-sm: 13px;
+  --radius-xs: 9px;
+
+  /* 字体 */
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+          "Microsoft YaHei", system-ui, sans-serif;
+  --mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+
+  /* 组件折射背景：工具默认不带背景图（不内置本地图片路径），
+     如需毛玻璃折射背景，可在使用时自行定义 --gf-bg-image: url(你的图) */
+  --gf-bg-image: none;
+
+  /* 全局光源方向：0°=上 顺时针旋转；默认 135° = 左上光（当前组件的受光边/斜向高光默认方位）。
+     修改这一处 → thickness3d 受光边、右下背光轮廓、液态斜向高光整体随光源旋转。 */
+  --gf-light-angle: 135deg;
+  /* 派生受光边偏移向量：默认 135° 时 = (-1px, -1px)，与旧硬编码「左上亮边」逐像素等价。
+     -gf-lx/-gf-ly 供 box-shadow 亮边直接引用，背光边用 calc(var(--gf-lx) * -1) 取反。 */
+  --gf-lx: calc(-1.4142135623730951px * sin(var(--gf-light-angle)));
+  --gf-ly: calc(1.4142135623730951px * cos(var(--gf-light-angle)));
+}

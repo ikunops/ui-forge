@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>拟态组件生成器</title>
+  <link rel="stylesheet" href="assets/css/tokens.css" />
+  <link rel="stylesheet" href="assets/css/app.css" />
+  <style id="live-styles"></style>
+</head>
+<body>
+  <!-- 背景光斑 -->
+  <div class="orbs" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+    <span class="orb orb-4"></span>
+  </div>
+
+  <!-- 顶部固定栏 -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">◈</span>
+      <span class="brand-name">拟态组件生成器</span>
+      <span class="brand-sub">组件 · 家族 · 引擎</span>
+    </div>
+    <nav id="comp-tabs" class="comp-tabs"></nav>
+    <!-- 大主题切换：由 app.js 按 THEMES 注册表渲染（每个主题下挂 组件库/预设家族库/引擎参数库） -->
+    <div class="styles" id="theme-pills"></div>
+    <div class="light-ctl" title="全局光源方向：统一驱动受光边、背光轮廓与斜向高光。0°=上，顺时针旋转，默认 135° = 左上光">
+      <label for="gf-light-angle-input">光源</label>
+      <input id="gf-light-angle-input" type="range" min="0" max="360" step="5" value="135" />
+    </div>
+  </header>
+
+  <!-- 主体：左侧背景栏 + 纵向下滑展示 + 右侧参数面板 -->
+  <div class="layout">
+    <aside id="bg-rail" class="bg-rail"></aside>
+    <div class="main-col">
+      <main id="center" class="showcase"></main>
+    </div>
+
+    <aside class="inspector">
+      <div class="inspector-head">
+        <span class="ih-dot"></span>
+        <span>参数调节</span>
+      </div>
+      <!-- 展示区工具栏：搜索（静态元素，重建中心区不失焦）+ 全部展开/收起 + 计数；随右侧面板一起固定 -->
+      <div class="showcase-tools">
+        <div class="gf-search">
+          <span class="gf-search-ic">⌕</span>
+          <input id="gf-search-input" type="text" placeholder="搜索预设 / 家族…" autocomplete="off" spellcheck="false" />
+        </div>
+        <button id="gf-toggle-all" class="gf-toggle-all" type="button">全部折叠</button>
+        <span id="gf-count" class="gf-count"></span>
+      </div>
+      <div id="inspector-controls" class="inspector-body"></div>
+    </aside>
+  </div>
+
+  <!-- CSS 弹窗 -->
+  <div id="css-modal" class="css-modal">
+    <div class="css-modal-content">
+      <div class="css-modal-head">
+        <span class="css-modal-title">实时 CSS</span>
+        <button id="copy-btn" class="copy-btn">复制 CSS</button>
+        <button id="copy-html-btn" class="copy-btn ghost">复制完整 HTML</button>
+        <button id="dl-html-btn" class="copy-btn ghost">下载 HTML</button>
+        <button id="css-modal-close" class="css-modal-close">&times;</button>
+      </div>
+      <pre class="css-pre"><code id="css-modal-code"></code></pre>
+    </div>
+  </div>
+
+  <script src="assets/js/engine.js"></script>
+  <script src="assets/js/presets.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        var modal = document.getElementById('css-modal');
+        if (modal) modal.classList.remove('open');
+      }
+    });
+  </script>
+</body>
+</html>
